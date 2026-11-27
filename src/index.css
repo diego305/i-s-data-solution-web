@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: #F5F8FB;
+    color: #1E252D;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Propeller Rotation Animation */
+@keyframes spin-propeller {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-propeller {
+  animation: spin-propeller 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Glassmorphism Top Bar */
+.glass-header {
+  background-color: rgba(245, 248, 251, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid #E4ECF2;
+}
+
+/* Aero UI Utility Classes */
+.btn-primary {
+  background-color: #2C6E9E;
+  color: #FFFFFF;
+  border-radius: 12px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  box-shadow: 0px 4px 12px rgba(44, 110, 158, 0.25);
+  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #235980;
+  box-shadow: 0px 6px 16px rgba(44, 110, 158, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Mobile-first form controls: 16px on mobile avoids iOS Safari auto-zoom */
+.form-control {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.625rem 0.875rem;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #1E252D;
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 0.75rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+@media (min-width: 640px) {
+  .form-control {
+    font-size: 0.875rem;
+  }
+}
+
+.form-control:focus {
+  border-color: #2C6E9E;
+}
+
+.form-control[aria-invalid="true"] {
+  border-color: #B4372D;
+  background-color: #FEF2F2;
+}
+
+/* Clean horizontal scroll strip for mobile quick navigation */
+.mobile-nav-strip {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.mobile-nav-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.card-aero {
+  background-color: #FFFFFF;
+  border: 1px solid #E4ECF2;
+  border-radius: 16px;
+  box-shadow: 0px 2px 8px rgba(30, 37, 45, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-aero-hover:hover {
+  border-color: #7EBCE6;
+  box-shadow: 0px 6px 20px rgba(59, 138, 196, 0.08);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #2C6E9E;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-propeller {
+    animation: none;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

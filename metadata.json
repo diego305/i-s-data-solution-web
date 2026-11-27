@@ -1,0 +1,8 @@
+{
+  "name": " i-s-data-solution-aser",
+  "description": "micro sitio para aser",
+  "permissions": [],
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
