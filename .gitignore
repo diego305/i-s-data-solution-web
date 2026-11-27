@@ -28,3 +28,10 @@ ENV/
 *.xlsx
 *.csv
 !README.md
+
+# Node.js / Vite / Cloudflare Wrangler
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+
